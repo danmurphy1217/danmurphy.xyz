@@ -9,15 +9,11 @@ excerpt: General AI agents helped us on day one. The problem was that they were 
 
 *Why I think specialized agents will beat general-purpose ones, and what actually gets unbundled*
 
-At Nori, we first tried to automate support by running tickets through general-purpose coding agents such as Codex and Claude Code. The results were fine.
+At Nori, we started by running support tickets through general-purpose coding agents like Codex and Claude Code. It worked reasonably well, especially at first. The agents could inspect an issue, search through the codebase, and often come back with something useful. The problem was that none of this compounded. Months later, we were still getting roughly the same results. Ticket five hundred was handled with the same generic context as ticket one.
 
-That was the problem. They were fine on the first day and still fine months later. The agents could inspect a ticket and often find something useful, but they did not become better support agents. They carried context and tools meant for many kinds of engineering work. They treated ticket five hundred much like ticket one.
+This led us to build a specialized support agent in-house. It triages tickets automatically through webhooks, lives natively in Slack, debugs issues as they come in, and can respond directly to users. Everything in its context serves one job: managing our support queue. Because the task is narrow, we can evaluate its work, capture where it went wrong, and use that feedback to improve the next result.
 
-So we built a support agent for that one job. It starts work when a webhook arrives, debugs the issue, reports in Slack, and can respond to the user. It knows our support queue and the parts of our product that matter to that queue. Every ticket gives us another example we can review and use to improve the next result.
-
-The general agents gave us a useful starting point. The specialized agent gave us a system that could improve.
-
-That experience changed how I think about AI products. The biggest model will often be the best place to begin. I am less convinced that it will be the best system to keep using once the work is understood.
+That experience changed how I think about AI products. General-purpose agents are a great place to start because they let you test an idea without building much infrastructure. But once you understand the work, there is a real advantage in building a system around that specific job. The general agent helped us prove the workflow. The specialized agent gave us something we could continue improving.
 
 ## This is happening elsewhere
 
