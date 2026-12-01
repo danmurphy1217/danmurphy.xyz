@@ -8,4 +8,4 @@ My work spans from product planning and management to frontend (mostly web), bac
 
 Outside of work, you can find me running (preferably on trails), cycling, skiing, and participating in various endurance sports (mostly triathlons and marathons). I love the outdoors, and also enjoy photographing my adventures.
 
-I currently live in NYC and am always up for a coffee (calendly [here](https://calendly.com/dan-comun/30min))!
+I currently live in NYC and am always up for a coffee (calendly [here](https://calendly.com/dan-comun/30min))! You can also subscribe to my writing on [Substack](https://damurphy.substack.com).

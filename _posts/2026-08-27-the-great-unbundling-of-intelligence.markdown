@@ -23,7 +23,7 @@ Harvey released Tenet, a model post-trained for legal reasoning. Harvey did not 
 
 Harvey also plans to let each law firm train the model further on its own work. If that works, two firms using the same product will end up with models that behave differently. Each model will reflect how its firm writes, reviews, and makes decisions.
 
-Around the same time, Wispr Flow announced Canto, a speech model trained for real-world dictation. It focused on the noisy rooms, accents, and interruptions that clean recordings leave out. Wispr says that in the hardest conditions, its word error rate falls from more than 30% to between 5% and 10%.
+Around the same time, Wispr Flow announced Canto, a speech model trained for real-world dictation. It focused on the noisy rooms, accents, and interruptions that clean recordings leave out. Wispr says that in the hardest conditions, its word error rate falls from more than 30% to between 5% and 10%. In November 2026, Wispr followed up with Canto-2, scaling the model 10x and using reinforcement learning on personal dictionaries so it adapts to an individual user's names and jargon.
 
 Legal reasoning and speech recognition are very different problems. The approach is similar: start with what general models can do, then teach a focused system about the work people actually need it to perform.
 

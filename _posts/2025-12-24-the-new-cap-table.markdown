@@ -7,13 +7,13 @@ permalink: /posts/2025-12-24-the-new-cap-table
 excerpt: AI is changing how early teams are formed and cap tables are structured.
 ---
 
-# The Old Cap Table is Dead
+## The Old Cap Table is Dead
 
-Earlier this year, we made a deliberate bet at Común: we were going to adopt AI as a core part of our development workflow, not just for a nice "productivity boost".
+In 2025, we made a deliberate bet at Común: we were going to adopt AI as a core part of our development workflow, not just for a nice "productivity boost".
 
-We started by doing something that felt almost bureaucratic -- we created an `AGENTS.md` file in our codebase that documented our architectural patterns, coding standards, testing approaches, and design decisions. Every convention we normally communicated through code review comments or Slack messages was initially stored in Notion (dating back to ~2 years ago when I wrote the initial version) and ultimately ended up in this file.
+We started by doing something that felt almost bureaucratic at the time -- we created an `AGENTS.md` file in our codebase that documented our architectural patterns, coding standards, testing approaches, and design decisions. Every convention we normally communicated through code review comments or Slack messages had originally lived in Notion (dating back to when I wrote the initial version years earlier) and ultimately ended up in that file. Today, repo-level agent instructions are table stakes, but back then codifying our engineering judgment directly into the codebase was a genuine unlock.
 
-Our small team started shipping features that would've required twice as many engineers just two years ago. Check deposit processing, Fraud decisioning engines, Remittances thru WhatsApp, even small and medium-size Infrastructure updates. Across the board we began leveraging AI to handle the mechanical execution while we focused on the judgment calls that actually mattered: product tradeoffs and direction, what to build versus buy, architectural decisions, and other critical engineering design discussions (preferences around using Dynamo versus Postgres, separate feature stores versus relying on Taktile, etc...). At the end of the day, AI was able to execute well on most tasks for us. The critical piece was accurately defining and describing the scope of work, and making sure that AI fully understood our code expectations before we let it run loose.
+Our small team started shipping features that would've required twice as many engineers just a couple of years earlier: check deposit processing, fraud decisioning engines, remittances through WhatsApp, and small- to medium-sized infrastructure updates. Across the board we began leveraging AI to handle the mechanical execution while we focused on the judgment calls that actually mattered: product tradeoffs and direction, what to build versus buy, architectural decisions, and other critical engineering design discussions (preferences around using Dynamo versus Postgres, separate feature stores versus relying on Taktile, etc...). At the end of the day, AI was able to execute well on most tasks for us. The critical piece was accurately defining and describing the scope of work, and making sure that AI fully understood our code expectations before we let it run loose.
 
 These realizations led me to a broader hypothesis: strong senior+ engineering talent is critical for defining work clearly, reviewing AI output critically, and operating autonomously without the need for additional oversight. If the approach to writing code is uniformly agreed on across the team, then more and more coding tasks can be pushed *downwards* to AI agents and more critical product, design, and high-level engineering design decisions can be pushed *upwards* to the core engineering team.
 
@@ -33,7 +33,7 @@ But the assumptions underlying this model are breaking down.
 
 ## What's Changing
 
-AI tooling isn't just making engineers more productive - it's fundamentally changing the leverage equation. A senior engineer with Claude, Cursor, or similar tools can now handle workstreams that previously required 2-3 people. The critical part being that this productivity multiplier only works if the engineer has the *judgment* to use it effectively.
+AI tooling isn't just making engineers more productive - it's fundamentally changing the leverage equation. A senior engineer running coding agents like Claude Code, Codex, or Cursor can now handle workstreams that previously required 2-3 people. The critical part being that this productivity multiplier only works if the engineer has the *judgment* to use it effectively.
 
 This is especially visible in the frontend/backend divide. A strong backend engineer who historically needed a dedicated frontend developer can now use AI to generate React components, handle styling, and build full-stack features end-to-end. The frontend specialist role isn't disappearing entirely, but the bar for when you actually need one has risen significantly.
 
@@ -59,7 +59,7 @@ The instinct is often to hire more people - more coverage, more velocity, more r
 
 Instead, the focus should be on finding 2-3 exceptional engineers who meet a very high bar: senior+ experience, strong product sense, proven ability to work independently, and comfort with AI-augmented workflows. Pay them well. Give them real ownership over product surfaces. Trust them to make the right calls without micromanagement.
 
-Within 12-24 months, I expect this will become a more standard practice across the startup ecosystem.
+When I first wrote this at the end of 2025, I expected this to become standard practice within 12-24 months. A year later, that shift is already well underway -- more early-stage teams are staying deliberately lean, hiring senior+ builders who can run multiple agentic workstreams at once, and concentrating equity accordingly.
 
 ## Where This Breaks Down
 
@@ -71,7 +71,7 @@ This model isn't universal. There are clear cases where it doesn't apply, and be
 
 **Hardware and deep tech have their own constraints.** If your product involves physical components, embedded systems, or novel scientific research, the leverage from AI looks very different. You can't AI-generate a hardware prototype or compress years of materials science research into a few well-crafted prompts (yet -- there are companies working on this).
 
-**Tooling maturity is still evolving.** The AI-augmented workflow I'm describing works well today for certain types of engineering work - web applications, APIs, standard infrastructure patterns. But it's not equally mature across all domains. If you're working in specialized areas (low-level systems programming, performance optimization, novel algorithm development), the productivity multiplier might be smaller (but still non-trivial).
+**Tooling leverage still varies by domain.** The AI-augmented workflow I'm describing works remarkably well for web applications, APIs, and standard infrastructure patterns -- and coding agents have only gotten stronger over the past year. Still, leverage isn't uniform across every domain. If you're working in specialized areas (low-level systems programming, performance optimization, novel algorithm development), the productivity multiplier might be smaller (but still non-trivial).
 
 **And perhaps most importantly: this assumes you can actually find and recruit these exceptional engineers.** The market for truly senior, product-minded, autonomous engineers who also know how to leverage AI effectively is incredibly competitive. If you can't attract this caliber of talent, the model doesn't work - you're better off with a larger team of solid mid-level engineers than trying to force a lean team structure with people who aren't ready for it. Whether your team is composed of mid or senior level talent, the goal should still be the same: help them function as autonomously as possible, and build strong team trust through [rapid feedback cycles]({% post_url 2025-11-12-trust-and-feedback %}).
 

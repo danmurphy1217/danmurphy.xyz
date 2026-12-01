@@ -13,13 +13,13 @@ Over time, what I've learned is that I had the equation backwards. Taking care o
 
 ## A Natural Experiment
 
-This spring, I was helping lead one of the most critical projects of my career: the ComúnPay sprint. We were building financial infrastructure that would process millions of dollars in transactions across hundreds of thousands of users. High stakes, tight timelines, complex technical challenges. During this same period, I trained for and ran a 50K ultramarathon in Crested Butte, Colorado. I trained every day, and was also working long, intense hours.
+In spring 2025, I was helping lead one of the most critical projects of my career: the ComúnPay sprint. We were building financial infrastructure that would process millions of dollars in transactions across hundreds of thousands of users. High stakes, tight timelines, complex technical challenges. During this same period, I trained for and ran a 50K ultramarathon in Crested Butte, Colorado. I trained every day, and was also working long, intense hours.
 
 I expected the training to hurt my performance. I thought I'd fall behind, that I'd be letting the team down by not putting in enough hours. Contrarily, I was actually cited as the most productive and impactful engineer on the project. Throughout this project I:
-- Led our Card tokenization + management design and implementation,
-- Helped design core money movement flows and abstractions,
-- Led design and implementation for all infrastructure and security changes (Cloudflare, Fingerprint, hosting a web-app, SFTP integrations with vendors, and more...),
-- Led our integration with Taktile for real-time decisioning,
+- Led our card tokenization and management design and implementation
+- Helped design core money movement flows and abstractions
+- Led design and implementation for all infrastructure and security changes (Cloudflare, Fingerprint, hosting a web app, SFTP integrations with vendors, and more)
+- Led our integration with Taktile for real-time decisioning
 - Helped build out our standalone remittances project in WhatsApp
 - Helped build our first web-native product
 - Onboarded and mentored new engineers, while also performing code review across all ongoing workstreams
