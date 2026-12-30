@@ -9,7 +9,7 @@ permalink: /backcountry-ai/
 
 Need help with Backcountry AI, want to report a bug, or have a feature suggestion?
 
-- **Email:** [danielmurph8@gmail.com](mailto:danielmurph8@gmail.com)
+- **Email:** [support@danmurphy.xyz](mailto:support@danmurphy.xyz)
 - **In-app diagnostics:** Open **Help → Send Feedback** inside the app to share anonymized local logs.
 
 ## Privacy Policy

@@ -60,4 +60,4 @@ If we update this Privacy Policy, we will revise the effective date above and pu
 
 ## 9. Contact
 
-If you have any questions about this Privacy Policy or Backcountry AI, contact Dan Murphy at [danielmurph8@gmail.com](mailto:danielmurph8@gmail.com).
+If you have any questions about this Privacy Policy or Backcountry AI, contact Dan Murphy at [support@danmurphy.xyz](mailto:support@danmurphy.xyz).
