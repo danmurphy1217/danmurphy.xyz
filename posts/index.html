@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/syntax.css" async>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Posts | dm blog</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Posts" />
+<meta name="author" content="dan murphy" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="My blog about software, travel, and things learned along the way." />
+<meta property="og:description" content="My blog about software, travel, and things learned along the way." />
+<link rel="canonical" href="https://danmurphy.xyz/posts/" />
+<meta property="og:url" content="https://danmurphy.xyz/posts/" />
+<meta property="og:site_name" content="dm blog" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Posts" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"dan murphy","url":"https://danmurphy.xyz"},"description":"My blog about software, travel, and things learned along the way.","headline":"Posts","url":"https://danmurphy.xyz/posts/"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link type="application/atom+xml" rel="alternate" href="https://danmurphy.xyz/feed.xml" title="dm blog" />
+    
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="002f7c3d-6124-40a4-b5e6-71c1bf4e6dfb"></script>
+    
+  </head>
+  <body class="min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 antialiased">
+    <div class="container mx-auto px-4 max-w-4xl flex-1">
+      <!-- Navigation -->
+      <nav class="py-6 print:hidden">
+        <div class="flex items-center justify-between">
+          <a href="/" class="text-xl font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">dm blog</a>
+          
+          <!-- Mobile menu button -->
+          <button type="button" class="md:hidden p-2 cursor-pointer" id="mobile-menu-button">
+            <svg class="w-6 h-6 menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg class="w-6 h-6 close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <!-- Navigation links -->
+          <div class="hidden md:flex space-x-4" id="menu-items">
+            <a href="/posts" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Posts</a>
+            <a href="/projects" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Projects</a>
+            <a href="https://damurphy.substack.com" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Substack</a>
+            <a href="https://www.linkedin.com/in/dmurphy1217/" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">LinkedIn</a>
+            <a href="mailto:danielmurph8@gmail.com" target="_blank" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Email</a>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="hidden md:hidden mt-4" id="mobile-menu">
+          <div class="flex flex-col space-y-4">
+            <a href="/posts" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Posts</a>
+            <a href="/projects" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Projects</a>
+            <a href="https://damurphy.substack.com" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Substack</a>
+            <a href="https://www.linkedin.com/in/dmurphy1217/" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">LinkedIn</a>
+            <a href="mailto:danielmurph8@gmail.com" target="_blank" class="font-bold hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Email</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main content -->
+      <main class="py-8">
+        <article class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">Posts</h1>
+  </header>
+
+  <div class="post-content">
+    <div class="mb-16"></div>
+
+<!-- Category Filter -->
+
+<div class="mb-8">
+  <div class="flex flex-wrap gap-2">
+    <button onclick="filterPosts('all')" class="filter-btn px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-600 transition-colors active" data-category="all">
+      All
+    </button>
+    
+    <button onclick="filterPosts('environment')" class="filter-btn px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-600 transition-colors" data-category="environment">
+      Environment
+    </button>
+    
+    <button onclick="filterPosts('fitness')" class="filter-btn px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-600 transition-colors" data-category="fitness">
+      Fitness
+    </button>
+    
+    <button onclick="filterPosts('technology')" class="filter-btn px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-600 transition-colors" data-category="technology">
+      Technology
+    </button>
+    
+  </div>
+</div>
+
+<script src="/assets/js/posts-filter.js"></script>
+
+<article class="post-item mb-8" data-category="technology">
+  <h2 class="text-2xl font-bold mb-4">
+    <a href="/posts/2026-08-27-the-great-unbundling-of-intelligence" class="hover:text-blue-500 dark:hover:text-blue-300  transition-colors">The Great Unbundling of Intelligence</a>
+  </h2>
+  <p class="text-gray-700 dark:text-gray-300 mb-4"><b>Category: </b> Technology</p>
+  <p class="text-gray-700 dark:text-gray-300 mb-4">General AI agents helped us on day one. The problem was that they were no better by ticket five hundred.</p>
+
+  <div class="flex justify-end">
+    <a href="/posts/2026-08-27-the-great-unbundling-of-intelligence" class="font-semibold inline-flex items-center text-blue-500 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+      More
+      <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+      </svg>
+    </a>
+  </div>
+</article>
+
+<article class="post-item mb-8" data-category="environment">
+  <h2 class="text-2xl font-bold mb-4">
+    <a href="/posts/2026-03-05-make-the-interiors-more-exterior" class="hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Make the Interiors More Exterior</a>
+  </h2>
+  <p class="text-gray-700 dark:text-gray-300 mb-4"><b>Category: </b> Environment</p>
+  <p class="text-gray-700 dark:text-gray-300 mb-4">On the air we breathe, the places we love, and what we do now that Washington stopped protecting them.</p>
+
+  <div class="flex justify-end">
+    <a href="/posts/2026-03-05-make-the-interiors-more-exterior" class="font-semibold inline-flex items-center text-blue-500 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+      More
+      <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+      </svg>
+    </a>
+  </div>
+</article>
+
+<article class="post-item mb-8" data-category="technology">
+  <h2 class="text-2xl font-bold mb-4">
+    <a href="/posts/2025-12-24-the-new-cap-table" class="hover:text-blue-500 dark:hover:text-blue-300  transition-colors">The New Cap Table</a>
+  </h2>
+  <p class="text-gray-700 dark:text-gray-300 mb-4"><b>Category: </b> Technology</p>
+  <p class="text-gray-700 dark:text-gray-300 mb-4">AI is changing how early teams are formed and cap tables are structured.</p>
+
+  <div class="flex justify-end">
+    <a href="/posts/2025-12-24-the-new-cap-table" class="font-semibold inline-flex items-center text-blue-500 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+      More
+      <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+      </svg>
+    </a>
+  </div>
+</article>
+
+<article class="post-item mb-8" data-category="fitness">
+  <h2 class="text-2xl font-bold mb-4">
+    <a href="/posts/2025-12-15-the-infrastructure-of-great-work" class="hover:text-blue-500 dark:hover:text-blue-300  transition-colors">The Infrastructure of Great Work</a>
+  </h2>
+  <p class="text-gray-700 dark:text-gray-300 mb-4"><b>Category: </b> Fitness</p>
+  <p class="text-gray-700 dark:text-gray-300 mb-4">Investing in building the infrastructure for great work is one of the most important things you can do early in your career. In this article I dissect some of the lessons I have learned.</p>
+
+  <div class="flex justify-end">
+    <a href="/posts/2025-12-15-the-infrastructure-of-great-work" class="font-semibold inline-flex items-center text-blue-500 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+      More
+      <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+      </svg>
+    </a>
+  </div>
+</article>
+
+<article class="post-item mb-8" data-category="technology">
+  <h2 class="text-2xl font-bold mb-4">
+    <a href="/posts/2025-11-21-pattern-recognition-builds-better-playbooks" class="hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Pattern Recognition Builds Better Playbooks</a>
+  </h2>
+  <p class="text-gray-700 dark:text-gray-300 mb-4"><b>Category: </b> Technology</p>
+  <p class="text-gray-700 dark:text-gray-300 mb-4">Build a living playbook by capturing patterns, context, and the why behind your wins and losses.</p>
+
+  <div class="flex justify-end">
+    <a href="/posts/2025-11-21-pattern-recognition-builds-better-playbooks" class="font-semibold inline-flex items-center text-blue-500 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+      More
+      <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+      </svg>
+    </a>
+  </div>
+</article>
+
+<article class="post-item mb-8" data-category="technology">
+  <h2 class="text-2xl font-bold mb-4">
+    <a href="/posts/2025-11-12-trust-and-feedback" class="hover:text-blue-500 dark:hover:text-blue-300  transition-colors">Trust &amp; Feedback</a>
+  </h2>
+  <p class="text-gray-700 dark:text-gray-300 mb-4"><b>Category: </b> Technology</p>
+  <p class="text-gray-700 dark:text-gray-300 mb-4">Thoughts on Trust &amp; Feedback, and how they enable personal and professional growth.</p>
+
+  <div class="flex justify-end">
+    <a href="/posts/2025-11-12-trust-and-feedback" class="font-semibold inline-flex items-center text-blue-500 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+      More
+      <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+      </svg>
+    </a>
+  </div>
+</article>
+
+  </div>
+
+</article>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="py-6">
+        <div class="flex justify-end">
+          <p class="text-sm text-gray-600 dark:text-gray-400">
+            Copyright © 2025-Present Dan Murphy.
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="hover:text-blue-500 dark:hover:text-blue-300 transition-colors">License</a>
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Add transition styles
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.style.transition = 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out';
+      mobileMenu.style.transformOrigin = 'top';
+
+      // Mobile menu toggle with animation
+      document.getElementById('mobile-menu-button').addEventListener('click', function() {
+        const menuIcon = document.querySelector('.menu-icon');
+        const closeIcon = document.querySelector('.close-icon');
+        
+        if (mobileMenu.classList.contains('hidden')) {
+          // Show menu
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.style.transform = 'scaleY(0)';
+          mobileMenu.style.opacity = '0';
+          
+          // Force reflow
+          mobileMenu.offsetHeight;
+          
+          // Animate in
+          mobileMenu.style.transform = 'scaleY(1)';
+          mobileMenu.style.opacity = '1';
+        } else {
+          // Animate out
+          mobileMenu.style.transform = 'scaleY(0)';
+          mobileMenu.style.opacity = '0';
+          
+          // Hide after animation
+          setTimeout(() => {
+            mobileMenu.classList.add('hidden');
+          }, 300);
+        }
+
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

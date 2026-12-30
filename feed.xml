@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="https://danmurphy.xyz/feed.xml" rel="self" type="application/atom+xml" /><link href="https://danmurphy.xyz/" rel="alternate" type="text/html" /><updated>2026-12-30T15:05:29-05:00</updated><id>https://danmurphy.xyz/feed.xml</id><title type="html">dm blog</title><subtitle>My blog about software, travel, and things learned along the way.</subtitle><author><name>dan murphy</name></author><entry><title type="html">The Great Unbundling of Intelligence</title><link href="https://danmurphy.xyz/posts/2026-08-27-the-great-unbundling-of-intelligence" rel="alternate" type="text/html" title="The Great Unbundling of Intelligence" /><published>2026-08-27T12:00:00-04:00</published><updated>2026-08-27T12:00:00-04:00</updated><id>https://danmurphy.xyz/posts/the-great-unbundling-of-intelligence</id><content type="html" xml:base="https://danmurphy.xyz/posts/2026-08-27-the-great-unbundling-of-intelligence"><![CDATA[<p><em>Why I think specialized agents will beat general-purpose ones, and what actually gets unbundled</em></p>
+
+<p>At Nori, we started by running support tickets through general-purpose coding agents like Codex and Claude Code. It worked reasonably well, especially at first. The agents could inspect an issue, search through the codebase, and often come back with something useful. The problem was that none of this compounded. Months later, we were still getting roughly the same results. Ticket five hundred was handled with the same generic context as ticket one.</p>
+
+<p>This led us to build a specialized support agent in-house. It triages tickets automatically through webhooks, lives natively in Slack, debugs issues as they come in, and can respond directly to users. Everything in its context serves one job: managing our support queue. Because the task is narrow, we can evaluate its work, capture where it went wrong, and use that feedback to improve the next result.</p>
+
+<p>That experience changed how I think about AI products. General-purpose agents are a great place to start because they let you test an idea without building much infrastructure. But once you understand the work, there is a real advantage in building a system around that specific job. The general agent helped us prove the workflow. The specialized agent gave us something we could continue improving.</p>
+
+<h2 id="this-is-happening-elsewhere">This is happening elsewhere</h2>
+
+<p>Two recent product launches made me think our support experience was part of a larger change.</p>
+
+<p>Harvey released Tenet, a model post-trained for legal reasoning. Harvey did not train it from scratch. It started with Kimi K3, an open-weight model, then trained it with synthetic examples, public legal material, and work from legal experts. On Harvey’s legal benchmarks, Tenet beats the general-purpose models it replaces inside the product while costing less to run.</p>
+
+<p>Harvey also plans to let each law firm train the model further on its own work. If that works, two firms using the same product will end up with models that behave differently. Each model will reflect how its firm writes, reviews, and makes decisions.</p>
+
+<p>Around the same time, Wispr Flow announced Canto, a speech model trained for real-world dictation. It focused on the noisy rooms, accents, and interruptions that clean recordings leave out. Wispr says that in the hardest conditions, its word error rate falls from more than 30% to between 5% and 10%. In November 2026, Wispr followed up with Canto-2, scaling the model 10x and using reinforcement learning on personal dictionaries so it adapts to an individual user’s names and jargon.</p>
+
+<p>Legal reasoning and speech recognition are very different problems. The approach is similar: start with what general models can do, then teach a focused system about the work people actually need it to perform.</p>
+
+<h2 id="the-work-is-more-specific-than-the-model">The work is more specific than the model</h2>
+
+<p>A general model can know an extraordinary amount about contracts. It still does not know how a specific firm drafts a purchase agreement, which clauses its clients care about, or what its partners consider finished work.</p>
+
+<p>This is true outside law. A support team has its own definition of a good response. A medical practice has its own standards for a useful chart. An engineering team has opinions about when to repair a system and when to replace it. Much of this knowledge never appears in public training data. It lives in past decisions, corrections, and conversations between people who do the work.</p>
+
+<p>A focused agent has practical advantages too. It needs fewer tools and less context. There are fewer ways for it to wander into the wrong part of a system. You can also evaluate it against a real standard. “Did this agent find the cause of the ticket and propose the correct response?” is a question we can answer. “Was this generally helpful?” is much harder to improve against.</p>
+
+<p>Once the standard is clear, normal use becomes useful feedback. You can save the result, the correction, and the final outcome. Over time, those records become something the general model provider cannot build for you because it does not see your work.</p>
+
+<h2 id="what-gets-unbundled">What gets unbundled</h2>
+
+<p>SaaS split large software suites into separate tools for sales, finance, support, and every other department. I think AI will do something similar to the models inside those tools.</p>
+
+<p>For the last few years, companies have bought intelligence in one bundle: one model and one API for many unrelated tasks. I expect more products to separate that bundle. They will use a strong base model, teach it about one kind of work, place it inside a workflow, and measure it against the people who already do that work well.</p>
+
+<p>Foundation model companies will continue to push the general frontier, and that work remains important. But access to a frontier model will not make one legal product different from another. The difference will come from the legal work each company can learn from, the standards it can measure, and the workflow it builds around the model.</p>
+
+<p>In that sense, the model itself may become less important than what a company can teach it about its work.</p>
+
+<h2 id="where-the-argument-breaks">Where the argument breaks</h2>
+
+<p>A specialized agent can become a dead end. It can do familiar work very well and then fail when a ticket crosses a boundary nobody expected. A narrow model may also be a poor investment when the task changes often or when there are too few examples to learn from.</p>
+
+<p>That is why our support agent should not be a wall. The narrow system can handle the work it knows and pass unusual cases to a frontier model or a person. The general model remains valuable because it can reason across boundaries. The specialized agent is valuable because it understands the repeated work inside them.</p>
+
+<p>I do not know how far this goes. A future general model may need much less help to learn a company’s context. Better long-context systems may remove some of the advantage of smaller prompts. Some work may never repeat enough to justify a dedicated agent.</p>
+
+<p>But I have become convinced of one thing: “general-purpose” describes the starting model, not the finished product.</p>
+
+<p>The useful question is not whether a general model can perform a task. It often can. The question is whether your system will be better after it has performed that task five hundred times.</p>
+
+<p>Thanks for reading🙂 If you have thoughts about where this argument holds or breaks, e-mail me at danielmurph8@gmail.com.</p>]]></content><author><name>dan murphy</name></author><category term="technology" /><summary type="html"><![CDATA[General AI agents helped us on day one. The problem was that they were no better by ticket five hundred.]]></summary></entry><entry><title type="html">Make the Interiors More Exterior</title><link href="https://danmurphy.xyz/posts/2026-03-05-make-the-interiors-more-exterior" rel="alternate" type="text/html" title="Make the Interiors More Exterior" /><published>2026-03-05T09:00:00-05:00</published><updated>2026-03-05T09:00:00-05:00</updated><id>https://danmurphy.xyz/posts/make-the-interiors-more-exterior</id><content type="html" xml:base="https://danmurphy.xyz/posts/2026-03-05-make-the-interiors-more-exterior"><![CDATA[<p><em>On the air we breathe, the places we love, and what we do now that Washington stopped protecting them</em></p>
+
+<hr />
+
+<p>The last 500 feet up the Middle Teton couloir, it started to snow.</p>
+
+<p>October in the Tetons moves fast. What had been a clear alpine morning was becoming something else, the mountain deciding, indifferently, that winter was arriving whether I was ready or not. I kept climbing. And then I was on the summit, snow coming sideways, and I didn’t care about any of it because of one thing: the air.</p>
+
+<p>I notice it every time I leave New York City. The moment the city’s smog falls away and something clean takes its place, you feel it before you think it. But at 11,938 feet in early October with fresh snow and no one around, it was something else entirely. I stood there thinking: this is what significant feels like… Like I was a part of something that existed long before me and would exist long after.</p>
+
+<p>That feeling, and the places that make it possible, is what this piece is about.</p>
+
+<p>And it’s what’s now at risk.</p>
+
+<hr />
+
+<h2 id="what-happened-on-february-12">What Happened on February 12</h2>
+
+<p>On February 12, 2026, the Trump administration and EPA Administrator Lee Zeldin finalized the repeal of the 2009 Endangerment Finding: the scientific and legal cornerstone that, for sixteen years, required the federal government to regulate greenhouse gas emissions under the Clean Air Act.</p>
+
+<p>The Endangerment Finding wasn’t a regulation. It was the legal trigger for regulation. Think of it less like repealing one rule and more like removing the foundation of a building. In 2009, after an exhaustive review of the evidence, the EPA formally concluded that greenhouse gases endanger human health and welfare. That conclusion created a legal obligation: act. Vehicle emissions standards. Power plant limits. Federal clean energy requirements. All of it rested on this single finding.</p>
+
+<p>On February 12, the administration repealed that finding and simultaneously eliminated all greenhouse gas emissions standards for vehicles back to model year 2012. The rule was published in the Federal Register on February 18 and took effect April 20. Power plant standards followed: in September 2026, the EPA finalized a partial repeal of the 2024 carbon pollution standards for power plants (taking effect in November) alongside a supplemental proposal to rescind the rest.</p>
+
+<blockquote>
+  <p>Zeldin called it “the single largest deregulatory action in U.S. history.” What he didn’t say: it makes the U.S. the only nation on earth that has formally decided greenhouse gases are not a threat to public health.</p>
+</blockquote>
+
+<p>By withdrawing from the UN Framework Convention on Climate Change in early 2026, the U.S. became the only country refusing to participate in global climate negotiations. Other nations are not following us. Many have reaffirmed or strengthened their own climate targets in direct response. We didn’t lead them somewhere new. We just left the room.</p>
+
+<hr />
+
+<h2 id="the-pattern">The Pattern</h2>
+
+<p>This didn’t happen in isolation. It’s worth naming what’s been assembled.</p>
+
+<p>An oil billionaire installed as Interior Secretary. A former coal lobbyist running energy policy. A timber industry executive overseeing the Forest Service. The EPA’s Office of Research and Development, which produces independent science, disbanded. Career staff with decades of institutional knowledge forced out. The EPA’s environmental justice office gutted. Nearly $8 billion in clean energy funding canceled in October 2025, before a judge ruled some of those terminations unlawful.</p>
+
+<p>To justify the repeal, the administration commissioned a panel of academics known for challenging climate science, appointed by Energy Secretary Chris Wright. The panel’s report downplayed climate risks and questioned established evidence for global warming. More than 85 scientists submitted a formal critique. A federal judge ruled the panel had been illegally assembled out of public view. In its final ruling, the EPA quietly dropped the report as justification — a tacit acknowledgment it wouldn’t survive scrutiny — and relied instead on a novel legal argument: that Congress never authorized greenhouse gas regulation in the first place.</p>
+
+<p>You don’t build that lineup for reform. You build it for a specific outcome. February 12 was that outcome.</p>
+
+<hr />
+
+<h2 id="the-places-that-are-already-changing">The Places That Are Already Changing</h2>
+
+<p>Whether you ski or surf, hike or fish, hunt or run or simply think more clearly somewhere without a roof, this is about those places.</p>
+
+<p>Western U.S. snowpack has declined 23% between 1955 and 2022, with losses at 93% of measured sites. That’s not a projection. It has already happened. Between 2000 and 2019, ski areas lost more than $5 billion in revenue directly attributable to climate change, through shorter seasons, fewer visits, and the rising cost of making artificial snow. Under a high-emissions future, the average ski season is projected to shorten by 27 to 62 days by the 2050s. In early February 2026, Arapahoe Basin, one of the highest-elevation ski areas in North America, had only 21% of its runs open.</p>
+
+<p>The damage isn’t limited to winter. Longer wildfire seasons close trails, pour smoke into mountain valleys, and push air quality in outdoor towns to dangerous levels through late summer and fall. Altered precipitation changes the rivers anglers, kayakers, and rafters depend on. Warming oceans affect surf breaks, marine ecosystems, and coastlines that millions visit for the particular quality of attention only the ocean produces.</p>
+
+<p>The outdoor world is not separate from the climate. It is the climate, expressed in snow depth, river flow, fire season, and the quality of the air at altitude.</p>
+
+<p>That air. The thing I remember most clearly from the Middle Teton. The thing I notice every time I leave the city. It is not guaranteed. It is the product of a living atmospheric system that we are either tending or depleting, one policy decision at a time.</p>
+
+<hr />
+
+<h2 id="the-law-the-science-and-the-fight-ahead">The Law, the Science, and the Fight Ahead</h2>
+
+<p>The administration’s legal argument is this: Congress, when it wrote the Clean Air Act in 1970, didn’t specifically authorize the EPA to regulate global greenhouse gas emissions, so the EPA doesn’t have the authority to do so. This relies on the “major questions doctrine,” a recent Supreme Court interpretation requiring agencies to have explicit congressional authorization for decisions of vast economic significance.</p>
+
+<p>What this ignores is that the Supreme Court already considered and rejected a version of this argument. In <em>Massachusetts v. EPA</em> in 2007, the Court held that greenhouse gases are unambiguously air pollutants under the Clean Air Act and directed the EPA to determine whether they endanger public health. The EPA made that determination in 2009. The D.C. Circuit upheld it in 2012, finding it was “supported by substantial evidence” and not “arbitrary or capricious.”</p>
+
+<p>The administration is betting a conservative Supreme Court will now reach a different conclusion. That bet may pay off. Harvard law professor Jody Freeman, Obama’s climate counsel, wrote after the repeal that it is “unlikely to survive legal challenge” but added the critical caveat: “regardless, we should be planning, developing, and building bipartisan support now for effective climate strategies that Congress and the states can take up when a window opens.”</p>
+
+<p>The legal fight is well underway. Within days of publication, a broad coalition including Earthjustice, the Environmental Defense Fund, the Conservation Law Foundation, and the Center for Biological Diversity — alongside a multi-state coalition of attorneys general — filed suit in the D.C. Circuit, later consolidated under lead proceedings like <em>American Public Health Association v. EPA</em>. In October 2026, the D.C. Circuit denied petitioners’ request to pause the repeal while the case proceeds, moving the fight into merits briefing.</p>
+
+<p>That means a D.C. Circuit ruling won’t arrive until 2027 at the earliest, with a likely Supreme Court fight stretching even further. In the meantime, the rule remains in effect. Federal emissions limits are gone. The gap is real.</p>
+
+<hr />
+
+<h2 id="make-the-interiors-more-exterior">Make the Interiors More Exterior</h2>
+
+<p>There’s a phrase in architecture that has stayed with me: make the interiors more exterior. It means designing spaces that breathe like the outside, natural light, living materials, air that moves, views that go somewhere real. But it’s also a philosophy for how to live.</p>
+
+<p>We spend roughly 90% of our lives indoors. For most of human history, that number was essentially zero. Research published in PLOS ONE found that spaces with natural light, plants, and living materials measurably reduce stress, restore attention, and elevate mood. Studies from hospital settings show biophilic design reduces patient recovery time and mortality. A Harvard study found occupants in green-certified buildings scored meaningfully higher on cognitive function tests.</p>
+
+<p>The deeper effect is harder to measure. The more nature is present in how we live, not just visited on weekends but woven into daily life, the more we stay connected to what’s at stake. You can’t feel the stakes of snowpack decline without having skinned up a mountain on a warm January and felt something was wrong. You can’t feel the stakes of ocean warming without having surfed a break you’ve known for years and noticed it’s different.</p>
+
+<blockquote>
+  <p>People protect what they love. They love what they know. They know what they’ve experienced. The loop starts with going back outside.</p>
+</blockquote>
+
+<p>Making the interiors more exterior keeps you tethered to what’s actually at stake. It keeps the abstract concrete. It makes you someone who acts, rather than someone who means to.</p>
+
+<hr />
+
+<h2 id="what-you-can-do-right-now">What You Can Do Right Now</h2>
+
+<p>The public comment period on the Endangerment Finding repeal closed in September 2025. That door is shut. The fight has moved to the courts, Congress, and the state and local level, which is where the most immediate leverage now lives.</p>
+
+<p><strong>Support the legal challenge.</strong> Earthjustice is leading the coalition lawsuit in the D.C. Circuit. The Environmental Defense Fund, Natural Resources Defense Council, and Conservation Law Foundation are all part of it. These cases cost money and take years. <a href="https://earthjustice.org">earthjustice.org</a> · <a href="https://edf.org">edf.org</a> · <a href="https://nrdc.org">nrdc.org</a></p>
+
+<p><strong>Contact your members of Congress.</strong> The administration’s argument is that Congress should decide climate policy. Fine, then tell Congress to decide. A phone call to your representative’s local office takes five minutes and gets logged. Write something in your own words, even two sentences. Find your representatives at <a href="https://congress.gov/members">congress.gov/members</a>.</p>
+
+<p><strong>Pay attention to your state.</strong> California, New York, and a coalition of other states are moving to enforce their own greenhouse gas standards regardless of federal action. If your state hasn’t acted, your governor and state legislators are the right target. State-level pressure is often more tractable than federal.</p>
+
+<p><strong>Look at your local utility.</strong> Your electric utility decides each year whether to invest in new gas capacity or renewables. Renewables are now cheaper to build in almost every market, but utilities are political institutions and they respond to organized ratepayers. Find out who’s on your utility board. Show up.</p>
+
+<p><strong>Make the switch where you can.</strong> Congress repealed the 30% federal residential solar tax credit for homeowner-purchased systems at the end of 2025, which makes state incentives, local rebates, and third-party lease or PPA options (which can still tap commercial clean energy credits) much more important to check. If rooftop solar doesn’t pencil out where you live, community solar subscriptions often require no upfront cost, and green electricity plans are available in most states with retail choice.</p>
+
+<p><strong>Get involved with organizations that understand the outdoor stakes.</strong> <a href="https://protectourwinters.org">Protect Our Winters</a> builds political power from the ski, climb, and run community, focusing on down-ballot and state-level races. The <a href="https://surfrider.org">Surfrider Foundation</a> works on ocean and coastal issues. The <a href="https://outdooralliance.org">Outdoor Alliance</a> focuses on public lands. The fights that move outcomes are often local.</p>
+
+<p><strong>Go outside.</strong> Not as exercise. Not for content. Go to be there, with time and attention. The people who fight hardest for these places are always the people who know them most intimately.</p>
+
+<hr />
+
+<p>I think about the Middle Teton often. Not the summit. The air. The specific, almost violent freshness of it at 12,000 feet with snow coming sideways and the whole range laid out below. The feeling of being, finally, completely, in the right place.</p>
+
+<p>The mountain doesn’t care who the EPA administrator is. But it does require a functioning climate: snowpack that builds in winter, air that stays clean, temperatures that keep the couloirs frozen long enough to climb. Those things are not guaranteed. They are the product of choices made over decades, and choices being made right now.</p>
+
+<p>The repeal of the Endangerment Finding is a serious blow. The legal fight is long. The gap between where federal policy sits and where physics requires us to be will have consequences we’re already beginning to measure.</p>
+
+<p>But the clean energy transition has passed an economic tipping point that politics can slow and cannot reverse. The three cheapest electricity sources on earth are now onshore wind, solar, and new hydropower. 92.5% of all new electricity capacity added globally in 2024 came from renewables. The rest of the world is not following the U.S. off this cliff.</p>
+
+<p>What is in question is whether we’re paying attention. Whether we stay connected to what’s at stake. Whether we make the interiors more exterior, weaving the outside into how we actually live, not just where we go on vacation.</p>
+
+<p>The answer starts the same way it always does: getting back outside. Breathing the air. Remembering what it feels like when it’s right. And deciding that feeling is worth fighting for.</p>
+
+<hr />
+
+<p><em>Sources: Federal Register, February 18, 2026 (Endangerment Finding Final Rule) · Federal Register, September 17, 2026 (Power Plant Carbon Pollution Standards Final Partial Repeal) · D.C. Circuit Order in APHA v. EPA (October 5, 2026) · White &amp; Case LLP legal analysis · Harvard Law / Yale Environment 360 (Freeman, 2026) · Nature, February 13, 2026 · IRENA Renewable Power Generation Costs 2024 · Scott &amp; Steiger (2024), Current Issues in Tourism · EPA Western Snowpack Trend Analysis · CNBC, PBS NewsHour, World Resources Institute, Carbon Brief · PLOS ONE (2025) on biophilic design</em></p>]]></content><author><name>dan murphy</name></author><category term="environment" /><summary type="html"><![CDATA[On the air we breathe, the places we love, and what we do now that Washington stopped protecting them.]]></summary></entry><entry><title type="html">The New Cap Table</title><link href="https://danmurphy.xyz/posts/2025-12-24-the-new-cap-table" rel="alternate" type="text/html" title="The New Cap Table" /><published>2025-12-24T09:00:00-05:00</published><updated>2025-12-24T09:00:00-05:00</updated><id>https://danmurphy.xyz/posts/the-new-cap-table</id><content type="html" xml:base="https://danmurphy.xyz/posts/2025-12-24-the-new-cap-table"><![CDATA[<h2 id="the-old-cap-table-is-dead">The Old Cap Table is Dead</h2>
+
+<p>In 2025, we made a deliberate bet at Común: we were going to adopt AI as a core part of our development workflow, not just for a nice “productivity boost”.</p>
+
+<p>We started by doing something that felt almost bureaucratic at the time – we created an <code class="language-plaintext highlighter-rouge">AGENTS.md</code> file in our codebase that documented our architectural patterns, coding standards, testing approaches, and design decisions. Every convention we normally communicated through code review comments or Slack messages had originally lived in Notion (dating back to when I wrote the initial version years earlier) and ultimately ended up in that file. Today, repo-level agent instructions are table stakes, but back then codifying our engineering judgment directly into the codebase was a genuine unlock.</p>
+
+<p>Our small team started shipping features that would’ve required twice as many engineers just a couple of years earlier: check deposit processing, fraud decisioning engines, remittances through WhatsApp, and small- to medium-sized infrastructure updates. Across the board we began leveraging AI to handle the mechanical execution while we focused on the judgment calls that actually mattered: product tradeoffs and direction, what to build versus buy, architectural decisions, and other critical engineering design discussions (preferences around using Dynamo versus Postgres, separate feature stores versus relying on Taktile, etc…). At the end of the day, AI was able to execute well on most tasks for us. The critical piece was accurately defining and describing the scope of work, and making sure that AI fully understood our code expectations before we let it run loose.</p>
+
+<p>These realizations led me to a broader hypothesis: strong senior+ engineering talent is critical for defining work clearly, reviewing AI output critically, and operating autonomously without the need for additional oversight. If the approach to writing code is uniformly agreed on across the team, then more and more coding tasks can be pushed <em>downwards</em> to AI agents and more critical product, design, and high-level engineering design decisions can be pushed <em>upwards</em> to the core engineering team.</p>
+
+<p>Ultimately, this means that you can do much more with much less. A small team of very strong, product-oriented senior+ engineers can build better systems faster than they could a few years ago! This has massive implications for how founding teams should be <strong>structured</strong> and <strong>compensated</strong>.</p>
+
+<h2 id="the-old-playbook">The Old Playbook</h2>
+
+<p>For the past decade, the standard approach to building an early-stage engineering team looked something like this:</p>
+
+<p>You’d hire a strong technical co-founder or founding engineer - someone who could own the architecture and make the critical early decisions. They’d get somewhere between 1-2% equity, maybe more if they were employee #1. Then, as the product scope expanded, you’d bring on 3-4 additional engineers. Some senior, some mid-level, a generalist or two. Each would get 0.3-0.7% equity. By the time you hit product-market fit, you’d have 5-8 engineers accounting for roughly 5-7% of the cap table.</p>
+
+<p>This made sense. Building a product required coverage across multiple surfaces - backend APIs, frontend web, mobile apps, infrastructure, maybe some data pipelines. One person couldn’t realistically own all of that, even if they were exceptional. You needed bodies to cover ground.</p>
+
+<p>The equity distribution reflected this reality. Engineering was expensive and critical, but you also needed to reserve equity for sales, marketing, ops, and future executive hires. Spreading 5-7% across a small engineering team was the rational way to balance coverage, speed, and dilution.</p>
+
+<p>But the assumptions underlying this model are breaking down.</p>
+
+<h2 id="whats-changing">What’s Changing</h2>
+
+<p>AI tooling isn’t just making engineers more productive - it’s fundamentally changing the leverage equation. A senior engineer running coding agents like Claude Code, Codex, or Cursor can now handle workstreams that previously required 2-3 people. The critical part being that this productivity multiplier only works if the engineer has the <em>judgment</em> to use it effectively.</p>
+
+<p>This is especially visible in the frontend/backend divide. A strong backend engineer who historically needed a dedicated frontend developer can now use AI to generate React components, handle styling, and build full-stack features end-to-end. The frontend specialist role isn’t disappearing entirely, but the bar for when you actually need one has risen significantly.</p>
+
+<p>The value isn’t in typing code faster. It’s in knowing <em>what</em> to build, <em>how</em> to architect it, and <em>when</em> the AI output is wrong. Mid-level engineers can use the same tools, but most still need someone to define the tasks, validate the approach, and catch the mistakes. That “someone” is usually a senior+ engineer or the founder themselves - which defeats the entire purpose of having an autonomous, smaller team.</p>
+
+<p>This creates a bifurcation. Strong senior engineers who can combine execution speed with product judgment and architectural thinking are now worth significantly more. They can operate autonomously, own entire product surfaces without supervision, and make critical build-vs-buy decisions without constant oversight. Meanwhile, engineers who need direction or review - even if they’re fast at executing tasks - provide less leverage in this new model. This creates a difficult reality for junior engineers: the traditional path of joining an early-stage startup to learn by doing is narrowing. Not because juniors can’t contribute, but because the team structures that made mentorship economically viable are becoming less common at the earliest stages.</p>
+
+<p>The cap table math changes accordingly. If you previously needed 6 engineers at ~0.75% each (4.5% total), you might now structure the team as 2-3 exceptional senior engineers at 1.5-2% each (4.5-6% total). Similar total engineering equity, but concentrated among fewer, higher-caliber people who can each deliver the output of multiple traditional engineers.</p>
+
+<p>I’ve heard from founder friends that they’re actively structuring teams this way - hiring fewer engineers, paying them more (cash + equity), and setting a much higher bar for what “founding engineer” means.</p>
+
+<h2 id="what-this-means">What This Means</h2>
+
+<p>If you’re a founding engineer - or aspire to be one - the bar is rising, but so is the potential upside.</p>
+
+<p>The traditional ~0.5-1% equity grant for early engineering hires is based on an outdated model. If you’re genuinely senior+, can operate autonomously, have strong product intuition, and know how to leverage AI tooling effectively, you should be negotiating as such. You’re not just an early employee who writes code - you’re a technical co-owner who can drive entire product initiatives without handholding.</p>
+
+<p>This also means the role is fundamentally different. Founding engineers in this model need to be comfortable with ambiguity, capable of making build-vs-buy decisions independently, and able to translate business objectives into technical execution without detailed specs. If you need direction on what to build or constant review of how you’re building it, you’re not the right fit for these roles - regardless of how fast you can ship code with AI assistance.</p>
+
+<p>For founders, this shift requires rethinking team composition from first principles.</p>
+
+<p>The instinct is often to hire more people - more coverage, more velocity, more redundancy. But in the AI era, that might be exactly wrong. A team of 6 engineers where half need supervision is slower and more fragile than a team of 3 who can each own major product surfaces independently. The cognitive overhead of coordination, the communication tax, the time spent in code review and architectural debates - all of this compounds when you add people who can’t operate autonomously.</p>
+
+<p>Instead, the focus should be on finding 2-3 exceptional engineers who meet a very high bar: senior+ experience, strong product sense, proven ability to work independently, and comfort with AI-augmented workflows. Pay them well. Give them real ownership over product surfaces. Trust them to make the right calls without micromanagement.</p>
+
+<p>When I first wrote this at the end of 2025, I expected this to become standard practice within 12-24 months. A year later, that shift is already well underway – more early-stage teams are staying deliberately lean, hiring senior+ builders who can run multiple agentic workstreams at once, and concentrating equity accordingly.</p>
+
+<h2 id="where-this-breaks-down">Where This Breaks Down</h2>
+
+<p>This model isn’t universal. There are clear cases where it doesn’t apply, and being honest about the limitations is important.</p>
+
+<p><strong>Domain complexity matters.</strong> If you’re building in fintech, you might actually need more engineers just to achieve feature parity with competitors. The surface area is massive - card issuing, ACH, wire transfers, check deposits, fraud detection, compliance tooling, customer support dashboards. Even with AI assistance, there’s a minimum viable scope that requires more hands. Same goes for highly regulated industries where compliance and audit requirements create unavoidable work that can’t be easily parallelized or delegated to AI (yet).</p>
+
+<p><strong>Consumer products may be different.</strong> If you’re shipping a consumer app that needs simultaneous polish across iOS, Android, web, and backend - and design quality is a core differentiator - you might genuinely need specialists in each area. AI tooling helps, but it doesn’t replace the deep domain expertise required to ship a truly great mobile experience or nail the UX details that make consumer products work.</p>
+
+<p><strong>Hardware and deep tech have their own constraints.</strong> If your product involves physical components, embedded systems, or novel scientific research, the leverage from AI looks very different. You can’t AI-generate a hardware prototype or compress years of materials science research into a few well-crafted prompts (yet – there are companies working on this).</p>
+
+<p><strong>Tooling leverage still varies by domain.</strong> The AI-augmented workflow I’m describing works remarkably well for web applications, APIs, and standard infrastructure patterns – and coding agents have only gotten stronger over the past year. Still, leverage isn’t uniform across every domain. If you’re working in specialized areas (low-level systems programming, performance optimization, novel algorithm development), the productivity multiplier might be smaller (but still non-trivial).</p>
+
+<p><strong>And perhaps most importantly: this assumes you can actually find and recruit these exceptional engineers.</strong> The market for truly senior, product-minded, autonomous engineers who also know how to leverage AI effectively is incredibly competitive. If you can’t attract this caliber of talent, the model doesn’t work - you’re better off with a larger team of solid mid-level engineers than trying to force a lean team structure with people who aren’t ready for it. Whether your team is composed of mid or senior level talent, the goal should still be the same: help them function as autonomously as possible, and build strong team trust through <a href="/posts/2025-11-12-trust-and-feedback">rapid feedback cycles</a>.</p>
+
+<p>Even with these above caveats, I believe the directional trend is clear. For a wide range of startups the traditional founding engineering team structure is being replaced by something leaner, more senior, and more equity-concentrated.</p>
+
+<p>The cap table is changing. If you’re building or joining an early-stage company, it’s worth understanding why.</p>
+
+<p>This raises adjacent questions I’ll explore in upcoming writings: How far can non-technical founders go with AI before needing to hire engineers at all? What should engineers expect from non-technical cofounders who are leveraging AI extensively? And how should pre-AI startups restructure their existing cap tables to reflect this new reality? Each deserves deeper examination, but the core shift remains: early-stage engineering teams are getting smaller, more senior, and more equity-concentrated.</p>]]></content><author><name>dan murphy</name></author><category term="technology" /><summary type="html"><![CDATA[AI is changing how early teams are formed and cap tables are structured.]]></summary></entry><entry><title type="html">The Infrastructure of Great Work</title><link href="https://danmurphy.xyz/posts/2025-12-15-the-infrastructure-of-great-work" rel="alternate" type="text/html" title="The Infrastructure of Great Work" /><published>2025-12-15T11:00:00-05:00</published><updated>2025-12-15T11:00:00-05:00</updated><id>https://danmurphy.xyz/posts/infrastructure-of-great-work</id><content type="html" xml:base="https://danmurphy.xyz/posts/2025-12-15-the-infrastructure-of-great-work"><![CDATA[<p>I believe building something great requires sacrifice. It is not a question of <em>if</em> we have to sacrifice, but <em>what</em> we choose to sacrifice. I used to think that we needed to sacrifice sleep, exercise, time outdoors, and relationships. The logic seemed simple: more hours working meant more progress, more impact, more output. Sacrifice other things, despite the costs.</p>
+
+<p>Over time, what I’ve learned is that I had the equation backwards. Taking care of my health and making time for life outside work wasn’t competing with doing great work… it was enabling it.</p>
+
+<h2 id="a-natural-experiment">A Natural Experiment</h2>
+
+<p>In spring 2025, I was helping lead one of the most critical projects of my career: the ComúnPay sprint. We were building financial infrastructure that would process millions of dollars in transactions across hundreds of thousands of users. High stakes, tight timelines, complex technical challenges. During this same period, I trained for and ran a 50K ultramarathon in Crested Butte, Colorado. I trained every day, and was also working long, intense hours.</p>
+
+<p>I expected the training to hurt my performance. I thought I’d fall behind, that I’d be letting the team down by not putting in enough hours. Contrarily, I was actually cited as the most productive and impactful engineer on the project. Throughout this project I:</p>
+<ul>
+  <li>Led our card tokenization and management design and implementation</li>
+  <li>Helped design core money movement flows and abstractions</li>
+  <li>Led design and implementation for all infrastructure and security changes (Cloudflare, Fingerprint, hosting a web app, SFTP integrations with vendors, and more)</li>
+  <li>Led our integration with Taktile for real-time decisioning</li>
+  <li>Helped build out our standalone remittances project in WhatsApp</li>
+  <li>Helped build our first web-native product</li>
+  <li>Onboarded and mentored new engineers, while also performing code review across all ongoing workstreams</li>
+</ul>
+
+<p>It would not have been possible to accomplish all of this work without prioritizing my mental and physical health. The days I made time for my personal well-being were the days I was sharpest, clearest, and most effective. If I had sacrificed my fitness routine to work more hours, I wouldn’t have performed better. Without daily exercise, my stress would have compounded instead of being regulated. My sleep would have degraded, taking my cognitive function with it. My decision-making would have suffered from mental fog. My creativity and problem-solving would have disappeared.</p>
+
+<p>All in all, I wasn’t succeeding despite taking care of myself, I was succeeding <em>because</em> of it.</p>
+
+<h2 id="why-this-works">Why This Works</h2>
+
+<p>Great work requires sharp decision-making, creative problem-solving, clear prioritization, and sustained focus. All of these degrade with exhaustion, accumulated stress, and mental fog. More hours don’t fix this – they often make it worse.</p>
+
+<p>Daily exercise, meditation, and time outdoors have provided me with:</p>
+<ul>
+  <li>mental clarity and cognitive function,</li>
+  <li>stress regulation (essential when you’re handling high-pressure decisions),</li>
+  <li>better sleep, which directly impacts judgment,</li>
+  <li>problem-solving in “diffuse mode” – some of my best architectural insights came during runs, not during hour eleven at my desk, and</li>
+  <li>resilience under pressure, built through endurance training</li>
+</ul>
+
+<p>These aren’t luxuries I carved out <em>despite</em> demanding work, they’re <strong>infrastructure</strong>. They are just as essential as monitoring for production systems. You wouldn’t run critical services without maintenance. Why would you run yourself that way?</p>
+
+<h2 id="the-forcing-function-of-boundaries">The Forcing Function of Boundaries</h2>
+
+<p>When you know you need to leave for a training run, you get ruthlessly efficient with your time. No room for low-value meetings, for bikeshedding, for appearing busy. You focus on what actually moves the needle. Boundaries don’t constrain great work, they create the forcing function for it.</p>
+
+<h2 id="what-this-means">What This Means</h2>
+
+<p>I’m not prescribing specific activities. Not everyone can or should run ultramarathons. The specifics don’t matter as much as the principle: taking care of yourself isn’t separate from doing great work. It’s the foundation for it.</p>
+
+<p>If you’re grinding yourself to exhaustion and wondering why the work isn’t getting better, maybe the answer isn’t more hours. Maybe it’s stepping back and asking: what actually enables me to do my best work? For me, that answer was counterintuitive. The things I thought were distractions – daily exercise, meditation, time outdoors – turned out to be infrastructure.</p>]]></content><author><name>dan murphy</name></author><category term="fitness" /><summary type="html"><![CDATA[Investing in building the infrastructure for great work is one of the most important things you can do early in your career. In this article I dissect some of the lessons I have learned.]]></summary></entry><entry><title type="html">Pattern Recognition Builds Better Playbooks</title><link href="https://danmurphy.xyz/posts/2025-11-21-pattern-recognition-builds-better-playbooks" rel="alternate" type="text/html" title="Pattern Recognition Builds Better Playbooks" /><published>2025-11-21T11:00:00-05:00</published><updated>2025-11-21T11:00:00-05:00</updated><id>https://danmurphy.xyz/posts/pattern-recognition-builds-better-playbooks</id><content type="html" xml:base="https://danmurphy.xyz/posts/2025-11-21-pattern-recognition-builds-better-playbooks"><![CDATA[<p>Experience-based reasoning is one of the most valuable and least taught skills in a career. It’s the ability to evaluate the present by recognizing past patterns and, critically, understanding why those patterns worked before. People who do this well convert experience into judgment, not just recollection.</p>
+
+<p>Unfortunately, many people learn in a different way. Instead of building mental models from their own experiences, they carry forward procedures from previous companies. A process that worked in one organization is assumed to work again elsewhere, even if the conditions are completely different. The reasoning that made the procedure effective is lost, and only the surface-level steps remain.</p>
+
+<p>This is rote procedure, and it creates fragility. A process only works as long as the surrounding environment stays the same. When the team grows, the market shifts, constraints tighten, or complexity increases, a borrowed procedure can fail quickly because the operator never understood the assumptions that made it workable in the first place.</p>
+
+<hr style="margin-top: 2rem; margin-bottom: 2rem;" />
+
+<h2 id="from-procedures-to-playbooks">From Procedures to Playbooks</h2>
+
+<p>If procedures are brittle and context-dependent, what produces resilience? The answer is experience-based reasoning, which creates <strong>playbooks informed by pattern recognition</strong>. Rather than copying steps, you extract the principles, tradeoffs, and causal logic behind each decision. Over time, this forms a <strong>personal operating system</strong>, an internal model that evolves with every new situation.</p>
+
+<p>These playbooks:</p>
+
+<ul>
+  <li>Ground decisions in observation, trial, analysis, and reflection</li>
+  <li>Adapt when conditions change</li>
+  <li>Explain <em>why</em> things work rather than just prescribing <em>what</em> to do</li>
+  <li>Improve as experience compounds</li>
+</ul>
+
+<p>Consider someone from a well-run organization who says:</p>
+
+<blockquote>
+  <p>“We ran two-week sprints and did daily standups.”</p>
+</blockquote>
+
+<p>That’s a <strong>procedure</strong>—a record of what happened, not why it worked. Someone with experience-based reasoning would say:</p>
+
+<blockquote>
+  <p>“Two-week sprints worked because the team was small, dependencies were shallow, decisions were fast, and priorities changed weekly. As scale and decision latency grew, the process needed to evolve with it.”</p>
+</blockquote>
+
+<p>That difference—<strong>procedural recall versus situational judgment</strong>—is the gap between memorizing rules and reasoning about outcomes. Procedures freeze solutions in time; playbooks grow as the operator does. Pattern recognition is the engine that powers this growth, turning every experience into actionable insight.</p>
+
+<hr style="margin-top: 2rem; margin-bottom: 2rem;" />
+
+<h2 id="why-this-matters-in-careers">Why This Matters in Careers</h2>
+
+<p>Prestige and exposure alone don’t produce strong judgment – <strong>reflection</strong> does. Two people can work in the same environment:</p>
+<ul>
+  <li>One leaves with a clipboard of tactics that happened to work.</li>
+  <li>The other leaves with the ability to understand why those tactics worked and anticipate where they might fail.</li>
+</ul>
+
+<p>The second person doesn’t just remember outcomes, they build a mental model that compounds over years. They see early warning signs, recognize faulty assumptions, and anticipate patterns that signal risk. Reflection turns experience into foresight, allowing them to make smarter decisions in new and unfamiliar situations.</p>
+
+<p>For example, imagine two product managers navigating a high-stakes launch. Both inherit the same processes and constraints. One follows the established steps without questioning assumptions. The other actively reflects on what led to past successes, considers alternative scenarios, and adjusts strategy in response to emerging risks. Years later, the second manager consistently avoids pitfalls and identifies opportunities earlier, while the first repeats familiar mistakes without understanding why.</p>
+
+<p>Reflection is how experience becomes leverage. Without it, exposure alone leaves you older, not wiser.</p>
+
+<p><img src="/assets/images/playbooks.png" alt="Playbooks diagram showing inputs (historical lessons) feeding into playbooks, which then inform decision support, adaptation, and reflection" /></p>]]></content><author><name>dan murphy</name></author><category term="technology" /><summary type="html"><![CDATA[Build a living playbook by capturing patterns, context, and the why behind your wins and losses.]]></summary></entry><entry><title type="html">Trust &amp;amp; Feedback</title><link href="https://danmurphy.xyz/posts/2025-11-12-trust-and-feedback" rel="alternate" type="text/html" title="Trust &amp;amp; Feedback" /><published>2025-11-12T19:21:00-05:00</published><updated>2025-11-12T19:21:00-05:00</updated><id>https://danmurphy.xyz/posts/trust-and-feedback</id><content type="html" xml:base="https://danmurphy.xyz/posts/2025-11-12-trust-and-feedback"><![CDATA[<p>One valuable thing I’ve learned in my career is that trust unlocks feedback. And feedback is the main driver of how we grow and build great teams.</p>
+
+<p>In our careers, and even in our relationships, we make mistakes constantly. They show up in our planning, in the decisions we make, and in how we communicate. I’ve come to realize that this is not necessarily a problem. While we should always strive for excellence and learn from our past mistakes, if we find ourselves <em>no</em> longer making them it likely means our roles are no longer growing in scope. As we stretch into new territory, it’s important that we optimize for discussing mistakes openly.</p>
+
+<p>Throughout my career, I’ve found that trust creates an environment where feedback flows naturally. When you trust your teammates, friends, or partners, you can be more vulnerable. You can admit when you’re confused about an architectural decision. You can ask for feedback on a presentation or a tough conversation without defensiveness. You can say “I think we’re heading in the wrong direction” before it’s too late.</p>
+
+<p>This vulnerability isn’t weakness – it’s what enables growth. The most impactful conversations often start with honesty: “I’m struggling with this,” “I think I could have done this better,” “What am I missing?”</p>
+
+<p>Here’s the compounding effect: the more you engage in these honest exchanges, the stronger the trust becomes. Trust enables vulnerability, vulnerability enables feedback, and feedback creates opportunities for growth. Each cycle makes the next one easier.</p>
+
+<p>One moment that cemented this for me happened when I was leading a major money-movement project at Común. I was pushing an aggressive timeline, trying to hit tight deadlines while coordinating mobile app approvals. A coworker I have a strong relationship with pulled me aside and said, “We’re pushing too hard. The timelines are unrealistic with the app store requirements.” I hated hearing it, but because I trusted them, I slowed down, reset expectations with the team, and we adjusted the plan together. That single exchange kept the project on track, and it made the next hard conversation easier for both of us.</p>
+
+<p><strong>What’s worked for me:</strong> I’ve learned not to limit feedback to manager one-on-ones. Your peers, reports, cross-functional partners, family, and friends all see different aspects of how you show up. I make it a habit to end one-on-ones and personal check-ins at work by asking: “What’s one thing I could be doing better?” “What should I start or stop doing?” or even “What do you need more of from me right now?”</p>
+
+<p>It’s uncomfortable at first, but that discomfort is where growth happens. I’ve consistently been surprised by how much people appreciate being asked these kinds of questions. A similar approach can be applied to personal relationships as well.</p>
+
+<p>I’ve found that both work and life become more fulfilling when you can feel yourself improving. Trust and feedback are how I’ve gotten there, and the same loop keeps strengthening the relationships I value most.</p>]]></content><author><name>dan murphy</name></author><category term="technology" /><summary type="html"><![CDATA[Thoughts on Trust & Feedback, and how they enable personal and professional growth.]]></summary></entry></feed>
